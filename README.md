@@ -5,69 +5,69 @@
 <h1 align="center">ZIP's Mic Studio</h1>
 
 <p align="center">
-  Reduce background noise and route your microphone to Discord, OBS and other Windows x64 apps.
+  Reduce background noise, typing and speaker echo on Windows x64. Audio processing runs locally on your CPU.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest"><strong>Download Setup for Windows</strong></a>
+  <a href="https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest/download/ZIPs-Mic-Studio-Setup.exe"><strong>Download Setup for Windows</strong></a>
   &nbsp; · &nbsp; <a href="#getting-started">Getting started</a>
-  &nbsp; · &nbsp; <a href="#audio-routing">Audio routing</a>
+  &nbsp; · &nbsp; <a href="#audio-cleanup">Audio cleanup</a>
   &nbsp; · &nbsp; <a href="https://github.com/ZIPek3/ZIPs-Mic-Studio/issues">Report a problem</a>
 </p>
 
 <p align="center">
-  <img src="docs/setup.png" width="44%" alt="First launch with virtual microphone setup">
-  <img src="docs/studio.png" width="44%" alt="ZIP's Mic Studio ready to process audio">
+  <img src="docs/studio.png" width="48%" alt="Studio with microphone test, noise suppression slider and echo cancellation">
+  <img src="docs/settings.png" width="48%" alt="Settings with Windows default input, startup and update controls">
 </p>
 
 ## Getting started
 
-Download the **Setup EXE** from the [latest release](https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest). Windows may display an unknown-publisher warning because the installer is unsigned. Compare its SHA-256 checksum with the release notes before installing.
-
-1. Run Setup and launch **ZIP's Mic Studio**.
-2. If you see **Set up virtual mic**, click it. ZIP downloads the official VB-CABLE package, checks its SHA-256 hash and opens the driver installer with your approval. Choose **Install Driver** and restart Windows. Skip this step if ZIP already detects CABLE Input.
-3. Open ZIP and choose your physical microphone. Leave **Output** on **CABLE Input**.
-4. Click **Start processing** and speak. Check that the purple meter responds.
-5. Accept the optional Windows microphone rename to use **Microphone (ZIP Mic Studio)**, or keep **CABLE Output**. Choose the name shown below the meter as the microphone in your chat or streaming app. Test your voice before joining a call. Keep ZIP running while you use it.
+1. Close any running copy of ZIP, including the tray icon. Download **ZIPs-Mic-Studio-Setup.exe** from the [latest release](https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest) and run it. No separate .NET installation or NVIDIA GPU is required.
+2. Choose your **physical microphone** in Studio. Click **Test microphone**, speak for five seconds, then compare **Play original** and **Play processed**. Use headphones during playback. Click **Done** to discard the test.
+3. For a live Windows microphone, select **Set up virtual mic** if prompted. ZIP downloads the official [VB-CABLE](https://vb-audio.com/Cable/) package and checks its SHA-256 hash. Approve the driver installer, choose **Install Driver**, restart Windows and reopen ZIP. Skip this step if the driver is already detected.
+4. Click **Start processing**. Check that the meter responds when you speak. For system-wide use, open **Settings** and choose **Set as default**. ZIP uses the virtual microphone automatically. Its Windows name is **Microphone (ZIP Mic Studio)** if renamed, or **CABLE Output** otherwise.
 
 > [!IMPORTANT]
-> Virtual microphone setup requires internet access, administrator approval and a restart. No separate manual download is needed. [VB-CABLE](https://vb-audio.com/Cable/) is third-party donationware with its own licensing terms. ZIP processes audio locally on your CPU without an NVIDIA GPU.
+> Keep ZIP running and processing while it is your Windows input. Minimize it to the tray. Closing it stops the microphone signal. Use **Restore previous** in Settings before uninstalling if ZIP changed your Windows defaults.
 
-## Audio routing
+## Audio cleanup
 
-| App | Where to select the microphone shown in ZIP |
+| Control | When to use it |
 | --- | --- |
-| Discord | User Settings → Voice & Video → Input Device |
-| OBS Studio | Sources → Audio Input Capture → Device |
-| Other voice apps | Microphone or audio input settings |
+| **Noise suppression** | Start at 75%. Turn it up for background noise and keyboard clicks. Lower it if speech sounds unnatural. At 0%, both filters are bypassed. |
+| **Echo cancellation** | Enable when your microphone picks up sound from speakers. It uses audio from your default playback device as a reference. Stop processing before changing this switch. |
 
-The optional rename applies across Windows. Stop processing and open the **Output** menu to restore the original device name before uninstalling if desired.
+Try the same phrase with and without typing when comparing settings. Results vary with microphone placement, room acoustics and keyboard volume.
 
-Keep headphones or speakers selected for playback. Selecting the same cable for capture and playback in ZIP creates a feedback loop. Stop processing before switching devices.
+## Settings and privacy
 
-## Voice controls
-
-- **Noise suppression** blends cleaned audio with the original. Start at 75% and reduce it if speech sounds unnatural.
-- **Voice gate** quiets gaps between phrases. Switch it off if soft words get cut off.
-- **Output level** shows the processed signal. Minimize ZIP to keep it running. Closing the window stops audio.
+- **Set as default** changes Windows input for general audio and calls. Keep the physical microphone selected in Studio to avoid feedback.
+- **Start with Windows** opens ZIP in the tray at sign-in. Start processing separately.
+- **Automatic updates** checks GitHub for releases. ZIP asks before downloading an update and checks the installer digest before opening Setup.
+- Microphone tests stay in memory. ZIP processes 48 kHz mono audio locally. Driver setup and update checks require internet access.
 
 ## Troubleshooting
 
 | Problem | What to check |
 | --- | --- |
-| Setup cannot download the driver | Check your connection and install the latest ZIP release. ZIP rejects changed packages. |
-| Cable missing after installation | Restart Windows, reopen ZIP and check that both cable endpoints are enabled in Windows Sound settings. |
-| Meter stays flat | Check microphone permissions for desktop apps, select the physical mic and try disabling Voice gate. |
-| Meter moves but nobody hears you | Choose the input shown below the ZIP meter in the receiving app. Check mute and input volume. |
-| Speech sounds distorted | Try disabling additional noise suppression in the receiving app and lower ZIP suppression. |
+| Meter stays flat | Check Windows microphone access for desktop apps. Stop processing, select the physical microphone and start again. |
+| No processed sound | Confirm ZIP shows **Live** and Windows uses the ZIP virtual microphone. Check whether another program has selected a different input. |
+| Virtual microphone missing | Restart after driver setup. Check that both VB-CABLE devices are enabled in Windows Sound settings. |
+| Echo persists | Check that your speakers are the Windows default playback device. Restart processing after changing devices. |
+| Speech sounds distorted | Lower noise suppression and avoid stacking multiple microphone filters. |
 
-When [reporting a problem](https://github.com/ZIPek3/ZIPs-Mic-Studio/issues), include your ZIP version, Windows version, selected devices and steps to reproduce. Remove personal details before sharing screenshots.
+The installer is unsigned. Windows may show an unknown-publisher warning. Compare the SHA-256 checksum in the [release notes](https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest) with the output of this PowerShell command in your download folder.
 
-Uninstall ZIP through Windows Settings → Apps → Installed apps. VB-CABLE is managed separately so removing ZIP leaves other audio routes intact.
+~~~powershell
+Get-FileHash .\ZIPs-Mic-Studio-Setup.exe -Algorithm SHA256
+~~~
+
+To uninstall, open **Windows Settings → Apps → Installed apps**. VB-CABLE is a separate third-party driver with its own license and uninstaller.
+
+When [reporting a problem](https://github.com/ZIPek3/ZIPs-Mic-Studio/issues), include the ZIP version, Windows version, microphone model and steps to reproduce. Remove private details from screenshots.
 
 ## License and affiliation
 
-Copyright © 2026 ZIP. All rights reserved. Personal and business use is permitted under the [proprietary license](LICENSE). Third-party software remains subject to its own licenses.
+Copyright © 2026 ZIP. All rights reserved. Personal and business use is permitted under the [proprietary license](LICENSE). Third-party components retain their own licenses. See Notices.txt in the installation folder.
 
-This project is independent and unaffiliated with NVIDIA, VB-Audio, Discord or OBS.
-
+This project is independent and unaffiliated with NVIDIA or VB-Audio.
