@@ -1,19 +1,17 @@
-ZIP Mic Studio End User License
-Copyright (c) 2026 ZIPek3. All rights reserved.
+﻿Copyright © 2026 ZIP. All rights reserved.
 
-You may install and run the official compiled application free of charge
-on Windows computers you own or control, including for work, streaming
-and content creation. You may keep backup copies for your own use.
+ZIP Mic Studio is proprietary software.
 
-You may share links to the official release. You may not redistribute,
-sell, sublicense or modify the application without written permission
-from the copyright holder, except where applicable law permits.
-No source code or trademark rights are granted.
+Permission is granted to install and use the application for personal or business use.
 
-Third-party components remain subject to their respective licenses.
-See Notices.txt in the installation directory. Those licenses take
-precedence for their respective components.
+You may not copy, modify, reverse engineer, sell, sublicense, or redistribute the
+software (including release binaries and source) without prior written permission from ZIP.
 
-The application is provided as is, without warranties. To the extent
-permitted by law, the copyright holder is not liable for damages arising
-from its use. Nothing here limits rights that cannot legally be excluded.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Third-party software, including RNNoise, NAudio, .NET and VB-CABLE, remains the property of its respective owners and is governed by its own license terms. See Notices.txt for bundled components. Nothing here limits rights granted by applicable law or third-party licenses.
