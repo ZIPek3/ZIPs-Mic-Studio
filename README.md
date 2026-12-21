@@ -22,27 +22,34 @@
 
 ## Getting started
 
-1. Close any running copy of ZIP, including the tray icon. Download **ZIPs-Mic-Studio-Setup.exe** from the [latest release](https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest) and run it. No separate .NET installation or NVIDIA GPU is required.
+1. If ZIP is running, right-click its tray icon and choose **Exit** before upgrading. Download **ZIPs-Mic-Studio-Setup.exe** from the [latest release](https://github.com/ZIPek3/ZIPs-Mic-Studio/releases/latest) and run it. No separate .NET installation or NVIDIA GPU is required.
 2. Choose your **physical microphone** in Studio. Click **Test microphone**, speak for five seconds, then compare **Play original** and **Play processed**. Use headphones during playback. Click **Done** to discard the test.
 3. For a live Windows microphone, select **Set up virtual mic** if prompted. ZIP downloads the official [VB-CABLE](https://vb-audio.com/Cable/) package and checks its SHA-256 hash. Approve the driver installer, choose **Install Driver**, restart Windows and reopen ZIP. Skip this step if the driver is already detected.
-4. Click **Start processing**. Check that the meter responds when you speak. For system-wide use, open **Settings** and choose **Set as default**. ZIP uses the virtual microphone automatically. Its Windows name is **Microphone (ZIP Mic Studio)** if renamed, or **CABLE Output** otherwise.
+4. Click **Start processing** and speak. ZIP remembers the physical microphone and automatically sets **Microphone (ZIP Mic Studio)** or **CABLE Output** as the Windows default input for apps and calls. Check that the meter responds.
 
 > [!IMPORTANT]
-> Keep ZIP running and processing while it is your Windows input. Minimize it to the tray. Closing it stops the microphone signal. Use **Restore previous** in Settings before uninstalling if ZIP changed your Windows defaults.
+> **Closing the window keeps the microphone active while processing.** Choose **Stop processing** to stop audio or **Exit** from the tray menu to quit ZIP. Both restore your previous Windows inputs when available.
+
+## Automatic microphone switching
+
+- **Start** switches Windows to ZIP while keeping the physical microphone as the audio source. You can also choose **Start & set default** in Settings.
+- **Unplug and reconnect** the microphone and ZIP waits for the same device to return. Audio pauses until it reconnects.
+- **Double-click the tray icon** to reopen Studio. Use the tray menu to start, stop or exit.
+- **Stop & restore** switches back to your previous inputs. If the microphone is disconnected, reconnect it while ZIP is running so restoration can finish. ZIP preserves input changes you made manually in Windows.
 
 ## Audio cleanup
 
 | Control | When to use it |
 | --- | --- |
-| **Noise suppression** | Start at 75%. Turn it up for background noise and keyboard clicks. Lower it if speech sounds unnatural. At 0%, both filters are bypassed. |
+| **Noise suppression** | Start at 75%. Turn it up for background noise and keyboard clicks. Lower it if speech sounds unnatural. At 0%, background noise and keyboard filtering are bypassed. Echo cancellation stays independent. |
 | **Echo cancellation** | Enable when your microphone picks up sound from speakers. It uses audio from your default playback device as a reference. Stop processing before changing this switch. |
 
 Try the same phrase with and without typing when comparing settings. Results vary with microphone placement, room acoustics and keyboard volume.
 
 ## Settings and privacy
 
-- **Set as default** changes Windows input for general audio and calls. Keep the physical microphone selected in Studio to avoid feedback.
-- **Start with Windows** opens ZIP in the tray at sign-in. Start processing separately.
+- **Windows default input** shows the virtual microphone name and its current status. Programs with a specific input selected may ignore Windows defaults.
+- **Start with Windows** opens ZIP in the tray at sign-in and resumes processing if it was active when ZIP closed. Stop processing before exiting if you want to start idle.
 - **Automatic updates** checks GitHub for releases. ZIP asks before downloading an update and checks the installer digest before opening Setup.
 - Microphone tests stay in memory. ZIP processes 48 kHz mono audio locally. Driver setup and update checks require internet access.
 
@@ -62,7 +69,7 @@ The installer is unsigned. Windows may show an unknown-publisher warning. Compar
 Get-FileHash .\ZIPs-Mic-Studio-Setup.exe -Algorithm SHA256
 ~~~
 
-To uninstall, open **Windows Settings → Apps → Installed apps**. VB-CABLE is a separate third-party driver with its own license and uninstaller.
+Before uninstalling, reconnect your microphone and choose **Exit** from the tray menu. Then open **Windows Settings → Apps → Installed apps**. VB-CABLE is a separate third-party driver with its own license and uninstaller.
 
 When [reporting a problem](https://github.com/ZIPek3/ZIPs-Mic-Studio/issues), include the ZIP version, Windows version, microphone model and steps to reproduce. Remove private details from screenshots.
 
